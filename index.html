@@ -10,16 +10,16 @@ title: Open-Source UAV Flight Log Database & Telemetry Platform
       <div class="hero-pill">Open Source • ArduPilot • PX4 • INAV</div>
       <h1>Stop hunting for flight logs on lost SD cards.</h1>
       <p class="hero-sub">
-        Meala turns raw binary UAV logs (<code>.bin</code>, <code>.ulg</code>, <code>.tlog</code>, <code>.bbl</code>) into a unified, SQL-queryable Apache Parquet telemetry index—available as a self-hosted multi-user server or local Jupyter toolkit.
+        Meala turns raw binary UAV logs (<code>.bin</code>, <code>.ulg</code>, <code>.tlog</code>, <code>.bbl</code>) into a unified, SQL-queryable Apache Parquet telemetry index—with native toolkits for <strong>Docker</strong>, <strong>Python</strong>, <strong>Julia</strong>, and <strong>Rust</strong>.
       </p>
       <div class="hero-cta">
         <a href="{{ '/docs/self-hosted/' | relative_url }}" class="btn btn-primary">Deploy Self-Hosted Server</a>
-        <a href="{{ '/docs/jupyter/' | relative_url }}" class="btn btn-secondary">Explore Jupyter Toolkit</a>
+        <a href="{{ '/#ecosystem' | relative_url }}" class="btn btn-secondary">Explore Polyglot Stack</a>
       </div>
       <div class="hero-meta">
         <span><code>docker compose up -d</code></span>
         <span>•</span>
-        <span>MIT License</span>
+        <span>Prebuilt GHCR Images</span>
         <span>•</span>
         <span><a href="https://github.com/mealadev" target="_blank" rel="noopener">github.com/mealadev</a></span>
       </div>
@@ -74,7 +74,7 @@ WHERE ambient_temp_c &lt;= -15.0 AND had_alert = TRUE;</pre>
       <div class="feature-card">
         <div class="icon-box">⬡</div>
         <h3>Cross-Stack Parquet Normalization</h3>
-        <p>Automatically converts ArduPilot DataFlash, PX4 ULog, MAVLink TLog, and INAV Blackbox files into a single standardized Pandas &amp; Apache Parquet schema.</p>
+        <p>Automatically converts ArduPilot DataFlash, PX4 ULog, MAVLink TLog, and INAV Blackbox files into a single standardized SI-unit Apache Parquet schema.</p>
       </div>
 
       <div class="feature-card">
@@ -98,13 +98,13 @@ WHERE ambient_temp_c &lt;= -15.0 AND had_alert = TRUE;</pre>
       <div class="feature-card">
         <div class="icon-box">📡</div>
         <h3>Zero-Touch Hardware Ingestion</h3>
-        <p>REST API with <code>X-API-Key</code> auth built for ESP32-S3 Wi-Fi telemetry bridges, DroneCAN battery tags, and one-button mobile pilot check-ins.</p>
+        <p>REST API with <code>X-API-Key</code> auth plus a single-binary Rust CLI (<code>meala-rs</code>) built for companion computers and ESP32-S3 Wi-Fi bridges.</p>
       </div>
 
       <div class="feature-card">
-        <div class="icon-box">🐍</div>
-        <h3>Native Jupyter &amp; Python Workflow</h3>
-        <p>Filter flights in SQL, pull only matching Parquet files into Pandas DataFrames, and run custom FFT vibration or PID step-response notebooks.</p>
+        <div class="icon-box">🔬</div>
+        <h3>Polyglot R&amp;D &amp; GNC Analytics</h3>
+        <p>Share the exact same SQLite + Parquet data store seamlessly across Python (<code>meala-jupyter</code>), Julia (<code>meala-julia</code>), and Rust (<code>meala-rs</code>).</p>
       </div>
     </div>
   </div>
@@ -122,13 +122,13 @@ WHERE ambient_temp_c &lt;= -15.0 AND had_alert = TRUE;</pre>
       <div class="step-card">
         <span class="step-num">01</span>
         <h4>Ingest</h4>
-        <p>Upload via web dashboard, Python CLI, or automatic ESP32-S3 MAVLink FTP Wi-Fi sync upon landing.</p>
+        <p>Upload via web dashboard, Rust edge CLI, Python CLI, or automatic ESP32-S3 Wi-Fi sync upon landing.</p>
       </div>
       <div class="step-arrow">→</div>
       <div class="step-card">
         <span class="step-num">02</span>
         <h4>Normalize</h4>
-        <p>Python workers map autopilot-specific topics into canonical SI units and write compressed <code>.parquet</code> files.</p>
+        <p>Ingestion workers map autopilot-specific topics into canonical SI units and write Snappy <code>.parquet</code> files.</p>
       </div>
       <div class="step-arrow">→</div>
       <div class="step-card">
@@ -140,49 +140,79 @@ WHERE ambient_temp_c &lt;= -15.0 AND had_alert = TRUE;</pre>
       <div class="step-card">
         <span class="step-num">04</span>
         <h4>Query &amp; Plot</h4>
-        <p>Filter instantly in the multi-user web GUI or stream selected Parquet logs into Jupyter.</p>
+        <p>Filter instantly in the multi-user web GUI or stream selected Parquet columns into Python, Julia, or Rust.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Two Editions Comparison -->
-<section id="editions" class="section">
+<!-- Polyglot Ecosystem -->
+<section id="ecosystem" class="section">
   <div class="container">
     <div class="section-head">
-      <h2>Two Ways to Run Meala</h2>
-      <p>Start locally on a laptop at the airfield, or deploy the multi-user server for your entire engineering team.</p>
+      <h2>One Data Contract, Four Native Toolkits</h2>
+      <p>Every Meala component reads and writes the exact same SQL + Apache Parquet schema—mix and match across ground stations, companion computers, and R&amp;D notebooks.</p>
     </div>
 
     <div class="editions-grid">
-      <div class="edition-card">
-        <div class="edition-badge">Local-First R&amp;D</div>
-        <h3>Jupyter &amp; Python Edition</h3>
-        <p>Zero-server telemetry forensics powered by SQLite, Pandas, and Apache Parquet. Ideal for solo engineers, offline range testing, and custom Matplotlib/SciPy analysis.</p>
-        <ul class="check-list">
-          <li>SQLite metadata database + local Parquet store</li>
-          <li>Offline operation with zero cloud dependencies</li>
-          <li>Ready-to-run VS Code &amp; JupyterLab notebooks</li>
-        </ul>
-        <div class="code-snippet">
-          <code>git clone https://github.com/mealadev/meala-jupyter.git</code>
-        </div>
-        <a href="{{ '/docs/jupyter/' | relative_url }}" class="btn btn-secondary full-width">Read Jupyter Guide</a>
-      </div>
-
       <div class="edition-card featured">
         <div class="edition-badge accent">Team Operational Hub</div>
-        <h3>Self-Hosted Server Edition</h3>
-        <p>A complete Docker Compose stack (<code>PostgreSQL</code> + <code>FastAPI</code> + <code>Nginx</code>) for 5–25 person UAV teams to centralize logs, weather telemetry, and multi-log overlays.</p>
+        <h3>Self-Hosted Server (<code>meala</code>)</h3>
+        <p>Multi-user Docker Compose stack (<code>PostgreSQL 16</code> + <code>FastAPI</code> + <code>Nginx</code>) with prebuilt GHCR container images, Leaflet flight maps, and 4-flight telemetry overlays.</p>
         <ul class="check-list">
-          <li>Multi-user web dashboard &amp; takeoff map</li>
-          <li>REST API for automated Wi-Fi bridge &amp; mobile check-in uploads</li>
-          <li>Runs on a local workshop server, NAS, or $10/mo VPS</li>
+          <li>Prebuilt <code>ghcr.io/mealadev/meala-api</code> &amp; <code>meala-web</code> images</li>
+          <li>REST API with <code>X-API-Key</code> auth &amp; Open-Meteo weather lookup</li>
+          <li>Runs on a workshop server, NAS, or $10/mo VPS</li>
         </ul>
         <div class="code-snippet">
           <code>git clone https://github.com/mealadev/meala.git && docker compose up -d</code>
         </div>
         <a href="{{ '/docs/self-hosted/' | relative_url }}" class="btn btn-primary full-width">Read Self-Hosted Guide</a>
+      </div>
+
+      <div class="edition-card">
+        <div class="edition-badge">Local-First R&amp;D</div>
+        <h3>Jupyter &amp; Python (<code>meala-jupyter</code>)</h3>
+        <p>Zero-server telemetry forensics powered by SQLite, Pandas, and Apache Parquet for offline range testing, batch CLI ingestion, and custom SciPy analysis.</p>
+        <ul class="check-list">
+          <li>SQLite metadata database + local Parquet store</li>
+          <li><code>meala-ingest</code> CLI for ArduPilot, PX4 &amp; CSV logs</li>
+          <li>Ready-to-run VS Code &amp; JupyterLab notebooks</li>
+        </ul>
+        <div class="code-snippet">
+          <code>git clone https://github.com/mealadev/meala-jupyter.git</code>
+        </div>
+        <a href="{{ '/docs/jupyter/' | relative_url }}" class="btn btn-secondary full-width">Read Python Guide</a>
+      </div>
+
+      <div class="edition-card">
+        <div class="edition-badge">Aerospace &amp; GNC</div>
+        <h3>Julia Spectral Toolkit (<code>meala-julia</code>)</h3>
+        <p>Native Julia package (<code>MealaCore.jl</code>) using <code>SQLite.jl</code>, <code>Parquet2.jl</code>, <code>DataFrames.jl</code>, and <code>DSP.jl</code> for Welch PSD vibration and control-loop analysis.</p>
+        <ul class="check-list">
+          <li>100% interoperable with existing Meala SQLite + Parquet stores</li>
+          <li>Column-selective Parquet streaming into typed DataFrames</li>
+          <li>Built-in Welch PSD estimator &amp; IJulia notebook</li>
+        </ul>
+        <div class="code-snippet">
+          <code>git clone https://github.com/mealadev/meala-julia.git</code>
+        </div>
+        <a href="{{ '/docs/julia/' | relative_url }}" class="btn btn-secondary full-width">Read Julia Guide</a>
+      </div>
+
+      <div class="edition-card">
+        <div class="edition-badge">Edge &amp; Companion Computers</div>
+        <h3>Rust Edge CLI (<code>meala-rs</code>)</h3>
+        <p>Zero-runtime, single-binary Rust CLI and crate (<code>meala_core</code>) for Raspberry Pi, Jetson, and ground laptops to parse MAVLink <code>.tlog</code>s and sync logs to <code>meala-api</code>.</p>
+        <ul class="check-list">
+          <li>Native MAVLink v2 <code>.tlog</code> &amp; CSV normalization via <code>arrow</code>/<code>parquet</code></li>
+          <li>Sub-millisecond terminal queries &amp; Parquet stats inspection</li>
+          <li><code>meala-rs push</code> edge uploader with <code>X-API-Key</code> auth</li>
+        </ul>
+        <div class="code-snippet">
+          <code>git clone https://github.com/mealadev/meala-rs.git && cargo build --release</code>
+        </div>
+        <a href="{{ '/docs/rust/' | relative_url }}" class="btn btn-secondary full-width">Read Rust Guide</a>
       </div>
     </div>
   </div>
